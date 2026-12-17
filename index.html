@@ -310,17 +310,20 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:28px 0 24px}
 .gallery-sub{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:56px 0 22px;text-align:left}
 .gallery-sub:first-of-type{margin-top:0}
 .gallery-sub span{color:var(--green-bright);font-size:.95rem;font-weight:700;margin-left:8px}
-.gallery.single{grid-template-columns:minmax(0,560px);justify-content:center}
+.gallery.single{grid-template-columns:minmax(0,440px);justify-content:center}
+.gallery.apparel > .specimen:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}
+.specimen.poster .frame{aspect-ratio:auto;background:var(--white)}
+.specimen.poster img{height:auto}
 /* logo designs: smaller, more refined — narrower gallery, shorter frames,
    logo sits inside generous white space instead of filling a huge square */
-.gallery.logos{max-width:880px;margin:0 auto}
+.gallery.logos{max-width:none;margin:0}
 .specimen.logo{padding:14px 14px 6px;border-radius:32px}
 .specimen.logo .frame{
   aspect-ratio:4/3;background:#fff;border-radius:28px;
-  display:grid;place-items:center;padding:9% 11%;
+  display:grid;place-items:center;padding:5% 7%;
 }
 .specimen.logo img{
-  width:auto;height:86%;max-width:100%;aspect-ratio:1/1;
+  width:auto;height:100%;max-width:100%;aspect-ratio:1/1;
   object-fit:contain;border-radius:24px;
   filter:drop-shadow(0 10px 22px rgba(28,26,22,.14));
 }
@@ -490,6 +493,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   .proof div:nth-child(3){border-left:none}
   .proof div:nth-child(n+3){border-top:1px solid var(--line)}
   .gallery,.columns{grid-template-columns:1fr}
+  .gallery.apparel > .specimen:last-child{width:100%}
   .about{grid-template-columns:1fr;gap:44px}
   .about-photo{max-width:440px}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -869,7 +873,7 @@ html.anim.hero-in h1 .dot{
       <p class="sec-intro">Apparel, logos, and posters for church and community organizations — each designed as one complete piece, front to back.</p>
     </div>
     <h3 class="gallery-sub">T-Shirt &amp; Apparel Designs<span>(03)</span></h3>
-    <div class="gallery">
+    <div class="gallery apparel">
       <figure class="specimen">
         <div class="frame"><img src="assets/ccimi-multimedia.webp" alt="CCIMI Multimedia Department polo shirt design, navy and white"></div>
         <figcaption>
