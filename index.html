@@ -3,220 +3,701 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khen S. Quimno — Information Systems Student & Software Developer</title>
+<title>Khen S. Quimno — Information Systems Student &amp; Software Developer</title>
 <meta name="description" content="Portfolio of Khen S. Quimno, an Information Systems student and software developer from Aloran, Misamis Occidental, Philippines. Flutter, Supabase, WordPress, and creative design.">
 <meta property="og:title" content="Khen S. Quimno — Software Developer">
 <meta property="og:description" content="I build practical systems, websites, and designs — from an HR system for a water district to apparel for community organizations.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/profile.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1f3a'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='700' fill='%2338bdf8' text-anchor='middle'>K</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231a1712'/><text x='50' y='70' font-size='56' font-family='Arial' font-weight='800' fill='%23f5f3ec' text-anchor='middle'>k</text><circle cx='78' cy='72' r='9' fill='%23146b4a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Loading name screen: opt-in via JS only, so no-JS visitors never see a blocker.
+   Skipped for reduced motion, deep-link anchors, and repeat views in a session. */
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(window.location.hash) return;
+    if(window.sessionStorage.getItem('kq-loader-seen')) return;
+    window.sessionStorage.setItem('kq-loader-seen','1');
+    document.documentElement.classList.add('loader-on','loader-lock');
+    /* Hard fallback: even if the exit script below fails, never trap the page. */
+    window.__kqLoaderFallback=setTimeout(function(){
+      document.documentElement.classList.remove('loader-on','loader-lock');
+      var l=document.getElementById('loader');
+      if(l) l.remove();
+    },1800);
+  }catch(e){/* storage/matchMedia unavailable: just show the page */}
+})();
+</script>
 <style>
-:root{--bg:#071426;--bg2:#0b1f3a;--card:#0e2547;--line:#1d3a63;--text:#eaf2ff;--muted:#a9bedd;--accent:#38bdf8;--accent2:#2dd4bf;--radius:20px}
+:root{
+  --paper:#f5f3ec;
+  --paper-2:#efede3;
+  --white:#fffdf8;
+  --ink:#1a1712;
+  --ink-soft:#2b261e;
+  --gray:#6f6a5e;
+  --line:#e2ded0;
+  --green:#146b4a;
+  --green-bright:#0f7a4d;
+  --green-tint:#e3efe6;
+  --shadow:0 24px 50px rgba(58,48,28,.13);
+  --shadow-sm:0 12px 30px rgba(58,48,28,.12);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#123a6b 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#0a2c4f 0,transparent 55%),var(--bg);color:var(--text);line-height:1.65}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,20,38,.78);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.15rem;color:var(--text)}
-.logo span{color:var(--accent)}
-.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
-.navlinks a{color:var(--muted)}
-.navlinks a:hover{color:var(--text);text-decoration:none}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;padding:72px 0 56px}
-.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
-h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:14px 0}
-h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:1.12rem;max-width:36rem}
-.btns{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;border:1px solid var(--line);color:var(--text)}
-.btn.primary{background:linear-gradient(90deg,#0284c7,#0d9488);border:none;color:#fff}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.portrait{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.portrait img{width:100%;display:block;aspect-ratio:4/4.6;object-fit:cover;object-position:top}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:8px 0 20px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.stat b{font-size:1.7rem;display:block;color:var(--accent)}
-.stat span{color:var(--muted);font-size:.92rem}
-section{padding:56px 0}
-.sec-head{max-width:44rem;margin-bottom:30px}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:10px 0}
-.sec-head p{color:var(--muted)}
-.project{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;margin-bottom:26px}
-.project img{width:100%;border-radius:16px;display:block;border:1px solid var(--line)}
-.project h3{font-size:1.55rem;margin:8px 0}
-.tag{color:var(--accent2);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-.project p{color:var(--muted)}
-.thinking{border-left:3px solid var(--accent);padding-left:14px;margin-top:16px;color:var(--text)!important}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;color:var(--muted);background:rgba(56,189,248,.06)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.gcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.gcard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.gcard div{padding:18px}
-.gcard h3{font-size:1.05rem}
-.gcard p{color:var(--muted);font-size:.93rem}
-.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
-.about img{width:100%;border-radius:24px;border:1px solid var(--line)}
-.about p{color:var(--muted);margin-bottom:16px}
-.about p strong{color:var(--text)}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cert{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.cert h3{font-size:1.05rem;margin-bottom:6px}
-.cert .when{color:var(--accent2);font-size:.88rem;font-weight:700}
-.cert ul{list-style:none;margin-top:14px}
-.cert li{color:var(--muted);padding:6px 0;border-top:1px solid var(--line);font-size:.95rem}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.skill h3{margin-bottom:12px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.step b{color:var(--accent);font-size:1.3rem}
-.step h3{font-size:1rem;margin:8px 0 6px}
-.step p{color:var(--muted);font-size:.9rem}
-.contact{background:linear-gradient(135deg,#0c2a52,#07332f);border:1px solid var(--line);border-radius:28px;padding:44px;text-align:center}
-.contact p{color:var(--muted);max-width:36rem;margin:12px auto 26px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){.hero,.project,.about{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gallery,.certs,.skills{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.portrait{max-width:420px}}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--green-tint)}
+img{max-width:100%}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--green-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.dot{color:var(--green-bright)}
+
+/* ---------- loading name screen (JS opt-in only) ---------- */
+.loader{display:none}
+html.loader-lock{overflow:hidden}
+html.loader-on .loader{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  position:fixed;inset:0;z-index:200;padding-bottom:12vh;
+  background:var(--paper);
+  transition:opacity .4s ease;
+  will-change:opacity;
+}
+html.loader-on .loader.is-leaving{opacity:0;pointer-events:none}
+.loader-name{
+  font-size:clamp(2.4rem,7vw,3.4rem);font-weight:800;
+  letter-spacing:-.04em;line-height:1;color:var(--ink);
+}
+.loader-name .loader-dot{color:var(--green-bright)}
+.loader-sub{
+  font-size:.72rem;font-weight:700;letter-spacing:.32em;padding-left:.32em;
+  text-transform:uppercase;color:var(--gray);
+}
+@keyframes loader-fade{from{opacity:0}to{opacity:1}}
+/* hero crossfades in underneath as the loader fades out */
+html.loader-on header{animation:loader-fade .55s ease .45s both}
+html.loader-on .hero-inner{animation:hero-settle .6s cubic-bezier(.22,1,.36,1) .45s both}
+html.loader-on .thumb{animation:loader-fade .65s ease .55s both}
+@keyframes hero-settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- floating pill nav ---------- */
+header{position:sticky;top:14px;z-index:50;padding:0 16px}
+nav{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  background:rgba(255,253,248,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  padding:10px 12px 10px 24px;
+}
+.logo{font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.navlinks{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:600}
+.navlinks a{color:var(--ink-soft)}
+.navlinks a:hover{color:var(--green);text-decoration:none}
+.nav-cta{
+  background:var(--ink);color:#fff !important;
+  padding:10px 20px;border-radius:999px;
+}
+.nav-cta:hover{background:var(--green)}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);
+}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--green-bright);flex:none}
+.eyebrow.center{justify-content:center}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.02;font-weight:800}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:16px 0 18px}
+.sec-intro{color:var(--gray);font-size:1.08rem;max-width:38rem}
+section.wrap{padding:118px 24px 10px}
+.sec-head{margin-bottom:56px}
+.sec-head.center{text-align:center}
+.sec-head.center .sec-intro{margin:0 auto}
+.count{color:var(--green-bright);font-size:.42em;font-weight:800;vertical-align:super;letter-spacing:0;margin-left:.18em}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  text-align:center;
+  padding:104px 24px 120px;
+  overflow:hidden;
+}
+.hero-inner{position:relative;z-index:2;max-width:820px;margin:0 auto}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--white);border:1px solid var(--line);border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  padding:8px 18px;font-size:.86rem;font-weight:700;color:var(--ink-soft);
+}
+.hero-pill i{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none}
+h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
+.hero .lead{color:var(--gray);font-size:1.16rem;max-width:37rem;margin:0 auto}
+.hero .lead strong{color:var(--ink)}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{
+  display:inline-block;padding:16px 32px;border-radius:999px;
+  font-weight:800;font-size:1rem;line-height:1;
+  transition:transform .18s ease,background .18s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+.btn.primary:hover{background:var(--green)}
+.btn.secondary{background:var(--white);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.thumb{
+  position:absolute;z-index:1;
+  background:#fff;padding:6px;border-radius:18px;
+  box-shadow:var(--shadow);
+}
+.thumb img{display:block;border-radius:13px;width:100%;height:100%;object-fit:cover}
+.thumb-a{width:230px;height:132px;left:2.5%;top:196px;transform:rotate(-5deg)}
+.thumb-b{width:190px;height:142px;left:5%;bottom:92px;transform:rotate(4deg)}
+.thumb-c{width:150px;height:188px;right:5%;top:84px;transform:rotate(5deg)}
+.thumb-d{width:178px;height:178px;right:3%;bottom:100px;transform:rotate(-4deg)}
+.thumb-e{width:128px;height:172px;left:10.5%;top:30px;transform:rotate(3deg)}
+.thumb-f{width:196px;height:132px;right:16.5%;bottom:158px;transform:rotate(3deg)}
+.corner{
+  position:absolute;bottom:26px;z-index:2;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);
+}
+.corner.left{left:32px;text-align:left}
+.corner.right{right:32px;text-align:right}
+
+/* ---------- proof strip ---------- */
+.proof{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.proof div{padding:38px 30px}
+.proof div + div{border-left:1px solid var(--line)}
+.proof b{display:block;font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--green)}
+.proof span{display:block;margin-top:10px;color:var(--gray);font-size:.95rem;max-width:13rem}
+
+/* ---------- work ---------- */
+.project{max-width:920px;margin:0 auto 110px;text-align:center}
+.project:last-child{margin-bottom:10px}
+.shot{position:relative;border-radius:24px;box-shadow:var(--shadow);background:#fff}
+.shot > img{display:block;width:100%;border-radius:24px}
+.status{
+  position:absolute;top:18px;left:18px;
+  background:rgba(255,253,248,.88);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
+}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green-bright);margin-right:8px}
+.project-body{max-width:42rem;margin:44px auto 0}
+.tag{font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.project h3{font-size:clamp(1.9rem,4vw,2.7rem);margin:12px 0 16px}
+.project p{color:var(--gray);font-size:1.05rem}
+.thinking{
+  background:var(--green-tint);border-radius:20px;
+  padding:22px 26px;margin-top:26px;text-align:left;
+  color:var(--ink-soft) !important;font-size:1rem !important;
+}
+.thinking strong{color:var(--green)}
+.features{margin-top:24px;font-size:.95rem;font-weight:700;color:var(--ink-soft)}
+.features span{white-space:nowrap}
+.features span + span::before{content:"·";color:var(--green-bright);margin:0 10px;font-weight:800}
+.note{margin-top:18px;font-size:.9rem !important}
+.arrow-link{display:inline-block;margin-top:24px;font-weight:800;font-size:1.02rem}
+.browser-panel{
+  border-radius:24px;box-shadow:var(--shadow);background:var(--white);
+  border:1px solid var(--line);overflow:hidden;text-align:left;
+}
+.browser-bar{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;border-bottom:1px solid var(--line);background:var(--white);
+}
+.browser-bar .dots{display:flex;gap:7px}
+.browser-bar .dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.browser-bar .dots i:first-child{background:var(--green-bright)}
+.browser-url{
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:6px 18px;font-size:.88rem;font-weight:700;color:var(--gray);
+}
+.browser-body{background:var(--green-tint);padding:74px 32px;text-align:center}
+.browser-body .site{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.browser-body p{margin-top:16px;color:var(--ink-soft);font-weight:600}
+
+/* ---------- design gallery ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.specimen{
+  background:var(--white);border-radius:24px;box-shadow:var(--shadow-sm);
+  padding:16px 16px 8px;
+}
+.specimen .frame{background:var(--paper-2);border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.specimen img{width:100%;height:100%;object-fit:cover;display:block}
+.specimen.poster img{object-fit:contain}
+.specimen figcaption{padding:20px 10px 16px}
+.specimen h3{font-size:1.18rem;letter-spacing:-.02em;margin-bottom:6px}
+.specimen p{color:var(--gray);font-size:.96rem}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start}
+.about-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#fff;padding:8px;transform:rotate(-1.2deg)}
+.about-photo img{display:block;width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:top;border-radius:21px}
+.about-copy p{color:var(--gray);font-size:1.07rem;margin-bottom:18px;max-width:36rem}
+.about-copy p strong{color:var(--ink)}
+.facts{margin-top:34px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:24px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green);padding-top:3px}
+.facts dd{font-weight:700;color:var(--ink-soft);text-align:right}
+
+/* ---------- certifications & skills ---------- */
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.column h3{font-size:1.22rem;letter-spacing:-.02em;margin-bottom:8px}
+.column .when{font-size:.86rem;font-weight:800;color:var(--green);margin-bottom:18px}
+.column ul{list-style:none}
+.column li{color:var(--gray);padding:11px 2px;border-top:1px solid var(--line);font-size:.98rem}
+.column li:last-child{border-bottom:1px solid var(--line)}
+.skills .column li{color:var(--ink-soft);font-weight:600}
+.skills .column li::before{content:"—";color:var(--green-bright);font-weight:800;margin-right:10px}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.step{
+  background:var(--white);border-radius:24px;box-shadow:var(--shadow-sm);
+  padding:28px 24px 32px;
+}
+.step:nth-child(odd){transform:rotate(-1deg)}
+.step:nth-child(even){transform:rotate(1deg) translateY(10px)}
+.step b{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--green-bright)}
+.step h3{font-size:1.08rem;letter-spacing:-.02em;margin:14px 0 8px}
+.step p{color:var(--gray);font-size:.93rem}
+
+/* ---------- contact & footer ---------- */
+.contact{text-align:center;padding-bottom:130px}
+.contact h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.contact .sec-intro{margin:0 auto}
+.contact .email{
+  display:inline-block;margin-top:34px;
+  font-size:clamp(1.25rem,3.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;
+  color:var(--green);border-bottom:3px solid var(--green-tint);padding-bottom:4px;
+}
+.contact .email:hover{border-bottom-color:var(--green-bright);text-decoration:none}
+footer{background:#171410;color:#f5f3ec;margin-top:40px}
+.footer-inner{max-width:1180px;margin:0 auto;padding:84px 24px 36px}
+.footer-word{font-size:clamp(3.2rem,10.5vw,8.6rem);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+  margin-top:64px;
+}
+.footer-grid p{color:#a49d8d;max-width:19rem;font-size:.98rem}
+.footer-grid h3{font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#a49d8d;margin-bottom:18px}
+.footer-grid ul{list-style:none}
+.footer-grid li{margin-bottom:12px}
+.footer-grid a{color:#f5f3ec;font-weight:600}
+.footer-grid a:hover{color:#7fc9a4;text-decoration:none}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid #322c22;margin-top:64px;padding-top:26px;
+  color:#a49d8d;font-size:.9rem;
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .thumb-e,.thumb-f{display:none}
+}
+@media(max-width:1023px){
+  .thumb{display:none}
+  .corner{display:none}
+  .hero{padding:76px 24px 84px}
+  section.wrap{padding-top:88px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(even){transform:rotate(1deg)}
+}
+@media(max-width:860px){
+  .navlinks a:not(.nav-cta){display:none}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div{padding:28px 22px}
+  .proof div:nth-child(3){border-left:none}
+  .proof div:nth-child(n+3){border-top:1px solid var(--line)}
+  .gallery,.columns{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:44px}
+  .about-photo{max-width:440px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .project{margin-bottom:84px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  header{padding:0 10px;top:10px}
+  nav{padding-left:18px}
+  h1{font-size:2.55rem}
+  .btn{padding:15px 26px}
+  .proof b{font-size:2.3rem}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(odd),.step:nth-child(even){transform:none}
+  .facts div{flex-direction:column;gap:2px}
+  .facts dd{text-align:left}
+  .footer-grid{grid-template-columns:1fr}
+  .browser-body{padding:52px 20px}
+  .features span{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .loader{display:none !important}
+  html.loader-on header,html.loader-on .hero-inner,html.loader-on .thumb{animation:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="logo" href="#top">khenquimno<span>.</span></a>
-<div class="navlinks">
-<a href="#work">Work</a><a href="#design">Design</a><a href="#about">About</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-</div>
-</nav></div></header>
 
-<main id="top" class="wrap">
-<div class="hero">
-<div>
-<p class="eyebrow">Aloran, Misamis Occidental · Philippines</p>
-<h1>I build practical systems, websites, and designs.<br><span class="grad">I am Khen Quimno.</span></h1>
-<p class="lead">Information Systems student and software developer. I helped build an HR system for a water district, created a business website for a Singapore events company, and design apparel and materials for community organizations.</p>
-<div class="btns">
-<a class="btn primary" href="#work">See my work</a>
-<a class="btn" href="Khen-Quimno-Resume.pdf" download>Download resume</a>
-<a class="btn" href="#contact">Contact me</a>
-</div>
-</div>
-<div class="portrait"><img src="assets/profile.webp" alt="Portrait of Khen S. Quimno"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="loader-name">khenquimno<span class="loader-dot">.</span></p>
+  <p class="loader-sub">Loading</p>
 </div>
 
-<div class="stats">
-<div class="stat"><b>84</b><span>employees covered by the OCWD HR dashboard</span></div>
-<div class="stat"><b>20</b><span>verified certifications earned in 2026</span></div>
-<div class="stat"><b>3</b><span>kinds of work: systems, websites, design</span></div>
-<div class="stat"><b>4th year</b><span>BS Information Systems student</span></div>
-</div>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">khenquimno<span class="dot">.</span></a>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#design">Design</a>
+      <a href="#about">About</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
 
-<section id="work">
-<div class="sec-head"><p class="eyebrow">Selected work</p><h2>Real projects, built for real users</h2>
-<p>Each project below is work I actually contributed to, with my role stated plainly.</p></div>
+<main id="top">
 
-<article class="project">
-<img src="assets/ocwd-dashboard.webp" alt="OCWD HR System dashboard showing workforce statistics">
-<div>
-<p class="tag">Flutter · Supabase · Capstone system</p>
-<h3>OCWD HR System</h3>
-<p>I am one of the developers of the Human Resource Management Information System for the Oroquieta City Water District. It brings employee records, leave, attendance, payroll, recruitment, compliance, employee files, and reports into one admin portal.</p>
-<p class="thinking"><strong>The thinking:</strong> HR staff should not hunt through separate files for one employee. One dashboard, one directory, and clear status cards for expiring contracts and documents keep daily work predictable.</p>
-<div class="chips"><span class="chip">Dashboard</span><span class="chip">Employee directory</span><span class="chip">Leave &amp; attendance</span><span class="chip">Payroll</span><span class="chip">Reports</span></div>
-<p style="margin-top:14px;font-size:.9rem">Internal system — no public link. Employee names in the screenshot are blurred for privacy.</p>
-</div>
-</article>
+  <!-- hero -->
+  <div class="hero">
+    <div class="thumb thumb-a" aria-hidden="true"><img src="assets/ocwd-dashboard.webp" alt=""></div>
+    <div class="thumb thumb-b" aria-hidden="true"><img src="assets/ccimi-multimedia.webp" alt=""></div>
+    <div class="thumb thumb-c" aria-hidden="true"><img src="assets/isaac-asher.webp" alt=""></div>
+    <div class="thumb thumb-d" aria-hidden="true"><img src="assets/crgm-shirt.webp" alt=""></div>
+    <div class="thumb thumb-e" aria-hidden="true"><img src="assets/profile.webp" alt=""></div>
+    <div class="thumb thumb-f" aria-hidden="true"><img src="assets/ccimi-medical.webp" alt=""></div>
 
-<article class="project">
-<div>
-<p class="tag">WordPress · Elementor · Singapore</p>
-<h3>LYMT — Events &amp; Tent Rentals</h3>
-<p>I created the website for LYMT, a Singapore events company offering premium tent rentals and event solutions for corporate, public, and large-scale events. The site presents their services and a selection of delivered project references.</p>
-<p class="thinking"><strong>The thinking:</strong> event clients buy confidence. The pages lead with proven experience across real events, then make the services easy to scan and inquire about.</p>
-<div class="chips"><span class="chip">Elementor</span><span class="chip">Business website</span><span class="chip">Project references</span></div>
-<p style="margin-top:16px"><a href="https://lymt.com.sg/" target="_blank" rel="noopener">Visit lymt.com.sg ↗</a></p>
-</div>
-<div class="stat" style="text-align:center;padding:44px 24px"><b style="font-size:2.6rem">lymt.com.sg</b><span>Live business website<br>Singapore events &amp; tent rentals</span></div>
-</article>
-</section>
+    <div class="hero-inner">
+      <p class="hero-pill"><i></i>Aloran, Misamis Occidental · Philippines</p>
+      <h1>I build practical systems, websites, and designs<span class="dot">.</span></h1>
+      <p class="lead">I am <strong>Khen Quimno</strong>, an Information Systems student and software developer. I helped build an HR system for a water district, created a business website for a Singapore events company, and design apparel and materials for community organizations.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn secondary" href="Khen-Quimno-Resume.pdf" download>Download resume</a>
+      </div>
+    </div>
 
-<section id="design">
-<div class="sec-head"><p class="eyebrow">Apparel &amp; creative design</p><h2>Designs people actually wear</h2>
-<p>Uniform and anniversary shirt designs for church and community organizations — front, back, colors, and message designed as one piece.</p></div>
-<div class="gallery">
-<div class="gcard"><img src="assets/ccimi-multimedia.webp" alt="CCIMI Multimedia Department polo shirt design, navy and white"><div><h3>CCIMI Multimedia Department</h3><p>Navy-and-white polo for the social media team, with camera graphics and a verse on the back.</p></div></div>
-<div class="gcard"><img src="assets/ccimi-medical.webp" alt="CCIMI Medical Department polo shirt design, red and white"><div><h3>CCIMI Medical Department</h3><p>Red-and-white medical team polo with department identity and a clean, readable layout.</p></div></div>
-<div class="gcard"><img src="assets/crgm-shirt.webp" alt="CRGM Grateful in Every Season anniversary shirt design"><div><h3>CRGM Anniversary Shirt</h3><p>“Grateful in Every Season” design for the Christ Redeemed Generation Ministry thanksgiving anniversary.</p></div></div>
-<div class="gcard"><img src="assets/isaac-asher.webp" alt="Isaac Asher dedication poster design"><div><h3>Isaac Asher Dedication Poster</h3><p>Joyful dedication invitation poster with soft colors, elegant typography, and a warm family-celebration layout.</p></div></div>
-</div>
-</section>
+    <p class="corner left">Information Systems<br>Student &amp; Developer</p>
+    <p class="corner right">Systems · Websites<br>Design</p>
+  </div>
 
-<section id="about">
-<div class="about">
-<img src="assets/profile.webp" alt="Khen S. Quimno in formal attire">
-<div>
-<p class="eyebrow">About</p>
-<h2>Student developer, learning by shipping</h2>
-<p>I am a <strong>4th-year Bachelor of Science in Information Systems student</strong> from Aloran, Misamis Occidental. My work sits where software, documentation, and design meet: I build systems with <strong>Flutter and Supabase</strong>, create websites with <strong>WordPress and Elementor</strong>, and design apparel and materials for organizations in my community.</p>
-<p>I am naturally curious and still exploring where to specialize — software development, AI, or digital services. What stays constant is how I work: understand the real problem first, build something practical, verify it, and explain it clearly.</p>
-<p>Outside school and projects, I follow AI and technology, play basketball, and keep learning new skills. My long-term goal is financial freedom through useful, honest work.</p>
-<div class="chips"><span class="chip">English</span><span class="chip">Bisaya (Cebuano)</span><span class="chip">Aloran, Philippines</span><span class="chip">Open to freelance &amp; collaboration</span></div>
-</div>
-</div>
-</section>
+  <!-- proof strip -->
+  <div class="wrap">
+    <div class="proof">
+      <div><b>84</b><span>employees covered by the OCWD HR dashboard</span></div>
+      <div><b>20</b><span>verified certifications earned in 2026</span></div>
+      <div><b>3</b><span>kinds of work: systems, websites, design</span></div>
+      <div><b>4th year</b><span>BS Information Systems student</span></div>
+    </div>
+  </div>
 
-<section id="certifications">
-<div class="sec-head"><p class="eyebrow">Certifications</p><h2>20 certifications, verified</h2>
-<p>Completed through Cisco Networking Academy and computer systems servicing courses in 2026. Grouped by track so the list stays honest and readable.</p></div>
-<div class="certs">
-<div class="cert"><h3>Programming &amp; Web</h3><p class="when">Cisco Networking Academy · Nov 2026</p><ul>
-<li>Python Essentials 1 &amp; 2</li><li>JavaScript Essentials 1 &amp; 2</li><li>HTML Essentials</li><li>CSS Essentials</li><li>C++ Essentials 1 &amp; 2</li></ul></div>
-<div class="cert"><h3>Networking, Security &amp; AI</h3><p class="when">Cisco Networking Academy · Oct–Nov 2026</p><ul>
-<li>Networking Basics</li><li>Network Addressing and Basic Troubleshooting</li><li>Network Support and Security</li><li>Introduction to Cybersecurity</li><li>Introduction to Modern AI</li></ul></div>
-<div class="cert"><h3>Computer Systems &amp; Support</h3><p class="when">Sep–Nov 2026</p><ul>
-<li>Computer Hardware Basics</li><li>IT Customer Support Basics</li><li>Introduction to Computer Systems Servicing</li><li>Installing and Configuring Computer Systems</li><li>Setting Up Computer Networks</li><li>Setting Up Computer Servers</li><li>Maintaining Computer Systems and Networks</li></ul></div>
-</div>
-</section>
+  <!-- work -->
+  <section id="work" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Selected work</p>
+      <h2>Real projects, built<br>for real users<span class="count">(02)</span></h2>
+      <p class="sec-intro">Each project below is work I actually contributed to, with my role stated plainly.</p>
+    </div>
 
-<section id="skills">
-<div class="sec-head"><p class="eyebrow">Skills</p><h2>What I can do for you</h2></div>
-<div class="skills">
-<div class="skill"><h3>Software &amp; systems</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Supabase</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">C++</span><span class="chip">Databases</span><span class="chip">Technical documentation</span></div></div>
-<div class="skill"><h3>Websites</h3><div class="chips"><span class="chip">WordPress</span><span class="chip">Elementor</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Responsive layout</span><span class="chip">Business pages</span></div></div>
-<div class="skill"><h3>Design &amp; support</h3><div class="chips"><span class="chip">Apparel design</span><span class="chip">Posters</span><span class="chip">Social media graphics</span><span class="chip">Computer servicing</span><span class="chip">Networking basics</span><span class="chip">IT support</span></div></div>
-</div>
-</section>
+    <article class="project">
+      <div class="shot">
+        <img src="assets/ocwd-dashboard.webp" alt="OCWD HR System dashboard showing workforce statistics">
+        <span class="status"><i></i>Internal system</span>
+      </div>
+      <div class="project-body">
+        <p class="tag">Flutter · Supabase · Capstone system</p>
+        <h3>OCWD HR System</h3>
+        <p>I am one of the developers of the Human Resource Management Information System for the Oroquieta City Water District. It brings employee records, leave, attendance, payroll, recruitment, compliance, employee files, and reports into one admin portal.</p>
+        <p class="thinking"><strong>The thinking:</strong> HR staff should not hunt through separate files for one employee. One dashboard, one directory, and clear status cards for expiring contracts and documents keep daily work predictable.</p>
+        <p class="features"><span>Dashboard</span><span>Employee directory</span><span>Leave &amp; attendance</span><span>Payroll</span><span>Reports</span></p>
+        <p class="note">Internal system — no public link. Employee names in the screenshot are blurred for privacy.</p>
+      </div>
+    </article>
 
-<section>
-<div class="sec-head"><p class="eyebrow">How I work</p><h2>Simple process, no shortcuts</h2></div>
-<div class="steps">
-<div class="step"><b>01</b><h3>Understand</h3><p>What you need, who will use it, and what problem it solves.</p></div>
-<div class="step"><b>02</b><h3>Plan</h3><p>Pages, features, and content mapped before building.</p></div>
-<div class="step"><b>03</b><h3>Design</h3><p>Clean layout with real content from the start.</p></div>
-<div class="step"><b>04</b><h3>Build</h3><p>The system, site, or design file — ready to use.</p></div>
-<div class="step"><b>05</b><h3>Check &amp; launch</h3><p>Tested on real screens before it goes live.</p></div>
-</div>
-</section>
+    <article class="project">
+      <div class="browser-panel" role="img" aria-label="LYMT website address panel: lymt.com.sg, a live business website for Singapore events and tent rentals">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">lymt.com.sg</span>
+        </div>
+        <div class="browser-body" aria-hidden="true">
+          <p class="site">lymt.com.sg<span class="dot">.</span></p>
+          <p>Live business website<br>Singapore events &amp; tent rentals</p>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="tag">WordPress · Elementor · Singapore</p>
+        <h3>LYMT — Events &amp; Tent Rentals</h3>
+        <p>I created the website for LYMT, a Singapore events company offering premium tent rentals and event solutions for corporate, public, and large-scale events. The site presents their services and a selection of delivered project references.</p>
+        <p class="thinking"><strong>The thinking:</strong> event clients buy confidence. The pages lead with proven experience across real events, then make the services easy to scan and inquire about.</p>
+        <p class="features"><span>Elementor</span><span>Business website</span><span>Project references</span></p>
+        <a class="arrow-link" href="https://lymt.com.sg/" target="_blank" rel="noopener">Visit lymt.com.sg ↗</a>
+      </div>
+    </article>
+  </section>
 
-<section id="contact">
-<div class="contact">
-<p class="eyebrow">Contact</p>
-<h2>Let’s build something useful</h2>
-<p>Need a system for your office, a website for your business, or a design for your organization? Message me and tell me what you are trying to solve.</p>
-<div class="btns" style="justify-content:center">
-<a class="btn primary" href="mailto:khenquims@gmail.com">khenquims@gmail.com</a>
-<a class="btn" href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn" href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a>
-</div>
-</div>
-</section>
+  <!-- design gallery -->
+  <section id="design" class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow center">Apparel &amp; creative design</p>
+      <h2>Designs people<br>actually wear<span class="dot">.</span></h2>
+      <p class="sec-intro">Uniform and anniversary shirt designs for church and community organizations — front, back, colors, and message designed as one piece.</p>
+    </div>
+    <div class="gallery">
+      <figure class="specimen">
+        <div class="frame"><img src="assets/ccimi-multimedia.webp" alt="CCIMI Multimedia Department polo shirt design, navy and white"></div>
+        <figcaption>
+          <h3>CCIMI Multimedia Department</h3>
+          <p>Navy-and-white polo for the social media team, with camera graphics and a verse on the back.</p>
+        </figcaption>
+      </figure>
+      <figure class="specimen">
+        <div class="frame"><img src="assets/ccimi-medical.webp" alt="CCIMI Medical Department polo shirt design, red and white"></div>
+        <figcaption>
+          <h3>CCIMI Medical Department</h3>
+          <p>Red-and-white medical team polo with department identity and a clean, readable layout.</p>
+        </figcaption>
+      </figure>
+      <figure class="specimen">
+        <div class="frame"><img src="assets/crgm-shirt.webp" alt="CRGM Grateful in Every Season anniversary shirt design"></div>
+        <figcaption>
+          <h3>CRGM Anniversary Shirt</h3>
+          <p>“Grateful in Every Season” design for the Christ Redeemed Generation Ministry thanksgiving anniversary.</p>
+        </figcaption>
+      </figure>
+      <figure class="specimen poster">
+        <div class="frame"><img src="assets/isaac-asher.webp" alt="Isaac Asher dedication poster design"></div>
+        <figcaption>
+          <h3>Isaac Asher Dedication Poster</h3>
+          <p>Joyful dedication invitation poster with soft colors, elegant typography, and a warm family-celebration layout.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about" class="wrap">
+    <div class="about">
+      <div class="about-photo">
+        <img src="assets/profile.webp" alt="Portrait of Khen S. Quimno in formal attire">
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">About</p>
+        <h2>Student developer,<br>learning by shipping<span class="dot">.</span></h2>
+        <p>I am a <strong>4th-year Bachelor of Science in Information Systems student</strong> from Aloran, Misamis Occidental. My work sits where software, documentation, and design meet: I build systems with <strong>Flutter and Supabase</strong>, create websites with <strong>WordPress and Elementor</strong>, and design apparel and materials for organizations in my community.</p>
+        <p>I am naturally curious and still exploring where to specialize — software development, AI, or digital services. What stays constant is how I work: understand the real problem first, build something practical, verify it, and explain it clearly.</p>
+        <p>Outside school and projects, I follow AI and technology, play basketball, and keep learning new skills. My long-term goal is financial freedom through useful, honest work.</p>
+        <dl class="facts">
+          <div><dt>Languages</dt><dd>English · Bisaya (Cebuano)</dd></div>
+          <div><dt>Based in</dt><dd>Aloran, Philippines</dd></div>
+          <div><dt>Open to</dt><dd>Freelance &amp; collaboration</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- certifications -->
+  <section id="certifications" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Certifications</p>
+      <h2>20 certifications,<br>verified<span class="dot">.</span></h2>
+      <p class="sec-intro">Completed through Cisco Networking Academy and computer systems servicing courses in 2026. Grouped by track so the list stays honest and readable.</p>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <h3>Programming &amp; Web</h3>
+        <p class="when">Cisco Networking Academy · Nov 2026</p>
+        <ul>
+          <li>Python Essentials 1 &amp; 2</li>
+          <li>JavaScript Essentials 1 &amp; 2</li>
+          <li>HTML Essentials</li>
+          <li>CSS Essentials</li>
+          <li>C++ Essentials 1 &amp; 2</li>
+        </ul>
+      </div>
+      <div class="column">
+        <h3>Networking, Security &amp; AI</h3>
+        <p class="when">Cisco Networking Academy · Oct–Nov 2026</p>
+        <ul>
+          <li>Networking Basics</li>
+          <li>Network Addressing and Basic Troubleshooting</li>
+          <li>Network Support and Security</li>
+          <li>Introduction to Cybersecurity</li>
+          <li>Introduction to Modern AI</li>
+        </ul>
+      </div>
+      <div class="column">
+        <h3>Computer Systems &amp; Support</h3>
+        <p class="when">Sep–Nov 2026</p>
+        <ul>
+          <li>Computer Hardware Basics</li>
+          <li>IT Customer Support Basics</li>
+          <li>Introduction to Computer Systems Servicing</li>
+          <li>Installing and Configuring Computer Systems</li>
+          <li>Setting Up Computer Networks</li>
+          <li>Setting Up Computer Servers</li>
+          <li>Maintaining Computer Systems and Networks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section id="skills" class="wrap skills">
+    <div class="sec-head center">
+      <p class="eyebrow center">Skills</p>
+      <h2>What I can do<br>for you<span class="dot">.</span></h2>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <h3>Software &amp; systems</h3>
+        <ul>
+          <li>Flutter</li>
+          <li>Dart</li>
+          <li>Supabase</li>
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>C++</li>
+          <li>Databases</li>
+          <li>Technical documentation</li>
+        </ul>
+      </div>
+      <div class="column">
+        <h3>Websites</h3>
+        <ul>
+          <li>WordPress</li>
+          <li>Elementor</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Responsive layout</li>
+          <li>Business pages</li>
+        </ul>
+      </div>
+      <div class="column">
+        <h3>Design &amp; support</h3>
+        <ul>
+          <li>Apparel design</li>
+          <li>Posters</li>
+          <li>Social media graphics</li>
+          <li>Computer servicing</li>
+          <li>Networking basics</li>
+          <li>IT support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How I work</p>
+      <h2>Simple process,<br>no shortcuts<span class="dot">.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Understand</h3><p>What you need, who will use it, and what problem it solves.</p></div>
+      <div class="step"><b>02</b><h3>Plan</h3><p>Pages, features, and content mapped before building.</p></div>
+      <div class="step"><b>03</b><h3>Design</h3><p>Clean layout with real content from the start.</p></div>
+      <div class="step"><b>04</b><h3>Build</h3><p>The system, site, or design file — ready to use.</p></div>
+      <div class="step"><b>05</b><h3>Check &amp; launch</h3><p>Tested on real screens before it goes live.</p></div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" class="wrap contact">
+    <p class="eyebrow center">Contact</p>
+    <h2>Let’s build<br>something useful<span class="dot">.</span></h2>
+    <p class="sec-intro">Need a system for your office, a website for your business, or a design for your organization? Message me and tell me what you are trying to solve.</p>
+    <a class="email" href="mailto:khenquims@gmail.com">khenquims@gmail.com</a>
+    <div class="btns">
+      <a class="btn primary" href="mailto:khenquims@gmail.com">Email me</a>
+      <a class="btn secondary" href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn secondary" href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
 </main>
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
-<span>© <span id="year"></span> Khen S. Quimno · Aloran, Misamis Occidental, Philippines</span>
-<span>Information Systems Student &amp; Software Developer</span>
-</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<footer>
+  <div class="footer-inner">
+    <p class="footer-word">khenquimno<span class="dot">.</span></p>
+    <div class="footer-grid">
+      <p>Information Systems student and software developer from Aloran, Misamis Occidental — building practical systems, websites, and designs.</p>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="mailto:khenquims@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>More</h3>
+        <ul>
+          <li><a href="Khen-Quimno-Resume.pdf" download>Download resume</a></li>
+          <li><a href="https://lymt.com.sg/" target="_blank" rel="noopener">LYMT website ↗</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Khen S. Quimno · Aloran, Misamis Occidental, Philippines</span>
+      <span>Information Systems Student &amp; Software Developer</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent=new Date().getFullYear();
+  var loader=document.getElementById('loader');
+  if(!loader) return;
+  if(!document.documentElement.classList.contains('loader-on')){
+    loader.remove(); /* skipped (reduced motion / anchor / repeat view) */
+    return;
+  }
+  /* Static hold, then fade out at ~0.48s; gone from the DOM by ~0.9s. */
+  setTimeout(function(){
+    loader.classList.add('is-leaving');
+    document.documentElement.classList.remove('loader-lock');
+    setTimeout(function(){
+      loader.remove();
+      if(window.__kqLoaderFallback) clearTimeout(window.__kqLoaderFallback);
+    },420);
+  },480);
+})();
+</script>
 </body>
 </html>
