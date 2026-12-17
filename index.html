@@ -278,6 +278,12 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
 .specimen .frame{background:var(--paper-2);border-radius:16px;overflow:hidden;aspect-ratio:4/3}
 .specimen img{width:100%;height:100%;object-fit:cover;display:block}
 .specimen.poster img{object-fit:contain}
+.gallery-sub{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:56px 0 22px;text-align:left}
+.gallery-sub:first-of-type{margin-top:0}
+.gallery-sub span{color:var(--green-bright);font-size:.95rem;font-weight:700;margin-left:8px}
+.gallery.single{grid-template-columns:minmax(0,560px);justify-content:center}
+.specimen.logo .frame{aspect-ratio:1/1;background:#fff}
+.specimen.logo img{object-fit:contain}
 .specimen figcaption{padding:20px 10px 16px}
 .specimen h3{font-size:1.18rem;letter-spacing:-.02em;margin-bottom:6px}
 .specimen p{color:var(--gray);font-size:.96rem}
@@ -491,11 +497,11 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   <!-- hero -->
   <div class="hero">
     <div class="thumb thumb-a" aria-hidden="true"><img src="assets/ocwd-dashboard.webp" alt=""></div>
-    <div class="thumb thumb-b" aria-hidden="true"><img src="assets/ccimi-multimedia.webp" alt=""></div>
+    <div class="thumb thumb-b" aria-hidden="true"><img src="assets/ccimi-multimedia-logo.webp" alt=""></div>
     <div class="thumb thumb-c" aria-hidden="true"><img src="assets/isaac-asher.webp" alt=""></div>
     <div class="thumb thumb-d" aria-hidden="true"><img src="assets/crgm-shirt.webp" alt=""></div>
     <div class="thumb thumb-e" aria-hidden="true"><img src="assets/profile.webp" alt=""></div>
-    <div class="thumb thumb-f" aria-hidden="true"><img src="assets/ccimi-medical.webp" alt=""></div>
+    <div class="thumb thumb-f" aria-hidden="true"><img src="assets/ccimi-medical-logo.webp" alt=""></div>
 
     <div class="hero-inner">
       <p class="hero-pill"><i></i>Available for freelance projects · Aloran, Philippines</p>
@@ -590,8 +596,9 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <div class="sec-head center">
       <p class="eyebrow center">Apparel &amp; creative design</p>
       <h2>Designs people<br>actually wear<span class="dot">.</span></h2>
-      <p class="sec-intro">Uniform and anniversary shirt designs for church and community organizations — front, back, colors, and message designed as one piece.</p>
+      <p class="sec-intro">Apparel, logos, and posters for church and community organizations — each designed as one complete piece, front to back.</p>
     </div>
+    <h3 class="gallery-sub">T-shirt &amp; apparel designs<span>(03)</span></h3>
     <div class="gallery">
       <figure class="specimen">
         <div class="frame"><img src="assets/ccimi-multimedia.webp" alt="CCIMI Multimedia Department polo shirt design, navy and white"></div>
@@ -614,6 +621,28 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
           <p>“Grateful in Every Season” design for the Christ Redeemed Generation Ministry thanksgiving anniversary.</p>
         </figcaption>
       </figure>
+    </div>
+
+    <h3 class="gallery-sub">Logo designs<span>(02)</span></h3>
+    <div class="gallery">
+      <figure class="specimen logo">
+        <div class="frame"><img src="assets/ccimi-multimedia-logo.webp" alt="CCIMI Multimedia Department logo with camera and photo graphics"></div>
+        <figcaption>
+          <h3>CCIMI Multimedia Department Logo</h3>
+          <p>Camera, lens, and photo-frame identity in navy, silver, and gold for the multimedia team.</p>
+        </figcaption>
+      </figure>
+      <figure class="specimen logo">
+        <div class="frame"><img src="assets/ccimi-medical-logo.webp" alt="CCIMI Medical Team logo with red cross shield"></div>
+        <figcaption>
+          <h3>CCIMI Medical Team Logo</h3>
+          <p>Shield emblem with red cross, heartbeat line, syringe, and stethoscope for the medical team.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-sub">Poster designs<span>(01)</span></h3>
+    <div class="gallery single">
       <figure class="specimen poster">
         <div class="frame"><img src="assets/isaac-asher.webp" alt="Isaac Asher dedication poster design"></div>
         <figcaption>
