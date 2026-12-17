@@ -5,10 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khen S. Quimno — Information Systems Student &amp; Software Developer</title>
 <meta name="description" content="Portfolio of Khen S. Quimno, an Information Systems student and software developer from Aloran, Misamis Occidental, Philippines. Flutter, Supabase, WordPress, and creative design.">
+<link rel="canonical" href="https://khenquimno-portfolio.vercel.app/">
 <meta property="og:title" content="Khen S. Quimno — Software Developer">
 <meta property="og:description" content="I build practical systems, websites, and designs — from an HR system for a water district to apparel for community organizations.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/profile.webp">
+<meta property="og:url" content="https://khenquimno-portfolio.vercel.app/">
+<meta property="og:site_name" content="khenquimno.">
+<meta property="og:image" content="https://khenquimno-portfolio.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="khenquimno. — Information Systems Student and Software Developer from Aloran, Philippines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khen S. Quimno — Software Developer">
+<meta name="twitter:description" content="I build practical systems, websites, and designs — from an HR system for a water district to apparel for community organizations.">
+<meta name="twitter:image" content="https://khenquimno-portfolio.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Khen S. Quimno",
+  "jobTitle": "Information Systems Student & Software Developer",
+  "email": "mailto:khenquims@gmail.com",
+  "url": "https://khenquimno-portfolio.vercel.app/",
+  "image": "https://khenquimno-portfolio.vercel.app/assets/og-image.png",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Aloran",
+    "addressRegion": "Misamis Occidental",
+    "addressCountry": "PH"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/quimno-khen-s-34b0b0457",
+    "https://github.com/khenquims-afk"
+  ],
+  "knowsAbout": ["Flutter", "Supabase", "WordPress", "Elementor", "Apparel design", "Information systems"]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231a1712'/><text x='50' y='70' font-size='56' font-family='Arial' font-weight='800' fill='%23f5f3ec' text-anchor='middle'>k</text><circle cx='78' cy='72' r='9' fill='%23146b4a'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +138,7 @@ nav{
 }
 .logo{font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink)}
 .logo:hover{text-decoration:none}
-.navlinks{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:600}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:.94rem;font-weight:600}
 .navlinks a{color:var(--ink-soft)}
 .navlinks a:hover{color:var(--green);text-decoration:none}
 .nav-cta{
@@ -250,6 +282,38 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
 .specimen h3{font-size:1.18rem;letter-spacing:-.02em;margin-bottom:6px}
 .specimen p{color:var(--gray);font-size:.96rem}
 
+
+/* ---------- services ---------- */
+.service-list{border-top:1px solid var(--line)}
+.service{
+  display:grid;grid-template-columns:88px 1.05fr .95fr;gap:48px;
+  padding:48px 8px;border-bottom:1px solid var(--line);align-items:start;
+}
+.service .num{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:var(--green-bright);line-height:1.1}
+.service h3{font-size:clamp(1.55rem,3vw,2.1rem);margin-bottom:14px}
+.service .who{color:var(--gray);font-size:1.03rem;max-width:26rem}
+.service ul{list-style:none}
+.service li{color:var(--ink-soft);font-weight:600;padding:10px 2px;border-top:1px solid var(--line);font-size:.99rem}
+.service li:first-child{border-top:none;padding-top:2px}
+.service li::before{content:"—";color:var(--green-bright);font-weight:800;margin-right:10px}
+.service .proof-line{margin-top:20px;font-size:.95rem;color:var(--gray)}
+.service .proof-line strong{color:var(--green)}
+.service .cta{
+  display:inline-block;margin-top:18px;background:var(--white);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);border-radius:999px;padding:13px 24px;
+  font-weight:800;color:var(--ink);font-size:.96rem;line-height:1;
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.service .cta:hover{background:var(--green);color:#fff;text-decoration:none;transform:translateY(-2px)}
+@media(max-width:900px){
+  .service{grid-template-columns:56px 1fr;gap:20px 24px;padding:40px 2px}
+  .service .service-detail{grid-column:2}
+}
+@media(max-width:520px){
+  .service{grid-template-columns:1fr;gap:14px}
+  .service .service-detail{grid-column:auto}
+}
+
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start}
 .about-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#fff;padding:8px;transform:rotate(-1.2deg)}
@@ -372,6 +436,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <div class="navlinks">
       <a href="#work">Work</a>
       <a href="#design">Design</a>
+      <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#certifications">Certifications</a>
       <a href="#skills">Skills</a>
@@ -392,7 +457,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <div class="thumb thumb-f" aria-hidden="true"><img src="assets/ccimi-medical.webp" alt=""></div>
 
     <div class="hero-inner">
-      <p class="hero-pill"><i></i>Aloran, Misamis Occidental · Philippines</p>
+      <p class="hero-pill"><i></i>Available for freelance projects · Aloran, Philippines</p>
       <h1>I build practical systems, websites, and designs<span class="dot">.</span></h1>
       <p class="lead">I am <strong>Khen Quimno</strong>, an Information Systems student and software developer. I helped build an HR system for a water district, created a business website for a Singapore events company, and design apparel and materials for community organizations.</p>
       <div class="btns">
@@ -497,6 +562,73 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     </div>
   </section>
 
+
+  <!-- services -->
+  <section id="services" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Services</p>
+      <h2>What I can build<br>for you<span class="dot">.</span></h2>
+      <p class="sec-intro">Three kinds of work, each one already proven above. Tell me the problem you are trying to solve, and I will tell you honestly if I can build it.</p>
+    </div>
+    <div class="service-list">
+
+      <article class="service">
+        <p class="num">01</p>
+        <div>
+          <h3>Office &amp; school systems</h3>
+          <p class="who">For offices, schools, and organizations still tracking people and records across scattered files and spreadsheets.</p>
+        </div>
+        <div class="service-detail">
+          <ul>
+            <li>Employee or student records in one directory</li>
+            <li>Attendance and leave tracking</li>
+            <li>Payroll-style admin tools and reports</li>
+            <li>A dashboard your staff can actually use daily</li>
+          </ul>
+          <p class="proof-line"><strong>Proof:</strong> one of the developers of the <a href="#work">OCWD HR System</a>, covering 84 employees — Flutter &amp; Supabase.</p>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=System%20project%20inquiry">Message me about a system</a>
+        </div>
+      </article>
+
+      <article class="service">
+        <p class="num">02</p>
+        <div>
+          <h3>Business websites</h3>
+          <p class="who">For businesses and services that need customers to find them, trust them, and inquire without friction.</p>
+        </div>
+        <div class="service-detail">
+          <ul>
+            <li>Company and service pages that are easy to scan</li>
+            <li>Project or service references that build confidence</li>
+            <li>Clear contact and inquiry paths</li>
+            <li>A site you can update without a developer</li>
+          </ul>
+          <p class="proof-line"><strong>Proof:</strong> created the <a href="#work">LYMT website</a> for a Singapore events company — WordPress &amp; Elementor.</p>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=Website%20project%20inquiry">Message me about a website</a>
+        </div>
+      </article>
+
+      <article class="service">
+        <p class="num">03</p>
+        <div>
+          <h3>Apparel &amp; org design</h3>
+          <p class="who">For churches, departments, and community organizations that need uniforms and materials people are proud to wear.</p>
+        </div>
+        <div class="service-detail">
+          <ul>
+            <li>Department and team polo designs, front and back</li>
+            <li>Anniversary and event shirt designs</li>
+            <li>Posters and dedication invitations</li>
+            <li>Print-ready files in your colors and message</li>
+          </ul>
+          <p class="proof-line"><strong>Proof:</strong> <a href="#design">CCIMI polos, the CRGM anniversary shirt, and the Isaac Asher poster</a> above.</p>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=Design%20project%20inquiry">Message me about a design</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <!-- about -->
   <section id="about" class="wrap">
     <div class="about">
@@ -568,7 +700,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   <section id="skills" class="wrap skills">
     <div class="sec-head center">
       <p class="eyebrow center">Skills</p>
-      <h2>What I can do<br>for you<span class="dot">.</span></h2>
+      <h2>Tools I<br>work with<span class="dot">.</span></h2>
     </div>
     <div class="columns">
       <div class="column">
@@ -631,7 +763,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <p class="sec-intro">Need a system for your office, a website for your business, or a design for your organization? Message me and tell me what you are trying to solve.</p>
     <a class="email" href="mailto:khenquims@gmail.com">khenquims@gmail.com</a>
     <div class="btns">
-      <a class="btn primary" href="mailto:khenquims@gmail.com">Email me</a>
+      <a class="btn primary" href="mailto:khenquims@gmail.com?subject=Project%20inquiry">Start a project</a>
       <a class="btn secondary" href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn secondary" href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -649,6 +781,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
         <ul>
           <li><a href="#work">Work</a></li>
           <li><a href="#design">Design</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#certifications">Certifications</a></li>
         </ul>
@@ -698,5 +831,9 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   },1400);
 })();
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
