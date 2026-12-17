@@ -64,6 +64,17 @@
   }catch(e){/* storage/matchMedia unavailable: just show the page */}
 })();
 </script>
+<script>
+/* Animation arming: content is visible by default; only JS + motion-OK adds hidden start states. */
+(function(){
+  document.documentElement.classList.add('js');
+  try{
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.documentElement.classList.add('anim');
+    }
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --paper:#f5f3ec;
@@ -475,6 +486,167 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   .loader{display:none !important}
   html.loader-on header,html.loader-on .hero-inner,html.loader-on .thumb{animation:none}
 }
+
+/* ============================================================
+   ANIMATIONS PREVIEW — calm editorial motion, transform/opacity only.
+   Start states exist ONLY under html.anim (JS + motion-OK), so
+   no-JS and reduced-motion visitors always see full content.
+   ============================================================ */
+
+/* headline lines (block only when animating, natural wrap otherwise) */
+html.anim .h-line{display:block;overflow:hidden}
+html.anim .h-line{opacity:0;transform:translateY(34px)}
+html.anim.hero-in .h-line{
+  opacity:1;transform:translateY(0);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);
+}
+html.anim.hero-in .h-line:nth-child(2){transition-delay:.11s}
+html.anim.hero-in .h-line:nth-child(3){transition-delay:.22s}
+
+/* hero supporting elements */
+html.anim .hero-pill,html.anim .hero .lead,html.anim .hero .btns,
+html.anim .corner{opacity:0;transform:translateY(18px)}
+html.anim.hero-in .hero-pill,html.anim.hero-in .hero .lead,
+html.anim.hero-in .hero .btns,html.anim.hero-in .corner{
+  opacity:1;transform:translateY(0);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+html.anim.hero-in .hero .lead{transition-delay:.34s}
+html.anim.hero-in .hero .btns{transition-delay:.46s}
+html.anim.hero-in .corner{transition-delay:.6s}
+/* loader CSS used to animate hero-inner/thumb — entrance above replaces it */
+html.anim.loader-on .hero-inner,html.anim.loader-on .thumb{animation:none}
+
+/* scattered thumbnails settle into their rotations */
+.thumb-a{--rot:-5deg}.thumb-b{--rot:4deg}.thumb-c{--rot:5deg}
+.thumb-d{--rot:-4deg}.thumb-e{--rot:3deg}.thumb-f{--rot:3deg}
+html.anim .thumb{opacity:0;transform:translateY(26px) rotate(calc(var(--rot) + 3deg)) scale(.96)}
+html.anim.hero-in .thumb{
+  opacity:1;transform:translateY(0) rotate(var(--rot)) scale(1);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+}
+html.anim.hero-in .thumb-a{transition-delay:.30s}
+html.anim.hero-in .thumb-b{transition-delay:.42s}
+html.anim.hero-in .thumb-c{transition-delay:.36s}
+html.anim.hero-in .thumb-d{transition-delay:.54s}
+html.anim.hero-in .thumb-e{transition-delay:.24s}
+html.anim.hero-in .thumb-f{transition-delay:.48s}
+
+/* availability dot breathes gently */
+@keyframes dot-pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,122,77,.35)}55%{box-shadow:0 0 0 7px rgba(15,122,77,0)}}
+html.anim .hero-pill i{animation:dot-pulse 2.6s ease-out infinite}
+
+/* ---------- scroll reveals (once, via IntersectionObserver) ---------- */
+html.anim .reveal{opacity:0;transform:translateY(28px)}
+html.anim .reveal.in{
+  opacity:1;transform:translateY(0);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1) var(--d,0s),
+             transform .75s cubic-bezier(.22,1,.36,1) var(--d,0s);
+}
+/* gentler variant for dense rows */
+html.anim .reveal-soft{transform:translateY(12px)}
+/* rotated cards keep their tilt through the reveal */
+html.anim .step.reveal{transform:translateY(28px) rotate(var(--tilt,0deg))}
+html.anim .step.reveal.in{transform:translateY(var(--lift,0px)) rotate(var(--tilt,0deg))}
+html.anim .about-photo.reveal{transform:translateY(28px) rotate(-1.2deg)}
+html.anim .about-photo.reveal.in{transform:translateY(0) rotate(-1.2deg)}
+/* work imagery settles from a slight scale */
+.shot{overflow:hidden}
+.browser-body{overflow:hidden}
+html.anim .project .shot img,html.anim .project .browser-body img{transform:scale(1.06)}
+html.anim .project.in .shot img,html.anim .project.in .browser-body img{
+  transform:scale(1);transition:transform 1s cubic-bezier(.22,1,.36,1) .1s;
+}
+
+/* ---------- hover life ---------- */
+.btn{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.btn:hover{box-shadow:0 18px 34px rgba(58,48,28,.18)}
+.service .cta{transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease}
+.service .cta:hover{box-shadow:0 14px 28px rgba(20,107,74,.22)}
+.shot img,.browser-body img,.specimen img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.specimen{transition:transform .35s ease,box-shadow .35s ease}
+.specimen:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.specimen:hover img{transform:scale(1.035)}
+.project:hover .shot img,.project:hover .browser-body img{transform:scale(1.025)}
+.ref-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.ref-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--green-tint)}
+.cert-link{transition:color .2s ease,padding-left .25s ease}
+.cert-link:hover{padding-left:8px}
+/* animated underlines */
+.navlinks a:not(.nav-cta),.footer-grid a,.arrow-link,.proof-line a,.ref-card .how a{
+  position:relative;
+}
+.navlinks a:not(.nav-cta)::after,.footer-grid a::after,.arrow-link::after,
+.proof-line a::after,.ref-card .how a::after{
+  content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;
+  background:var(--green-bright);border-radius:2px;
+  transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.22,1,.36,1);
+}
+.navlinks a:not(.nav-cta):hover::after,.footer-grid a:hover::after,.arrow-link:hover::after,
+.proof-line a:hover::after,.ref-card .how a:hover::after{transform:scaleX(1)}
+.arrow-link:hover{text-decoration:none}
+
+/* nav gains depth once the page scrolls */
+nav{transition:box-shadow .35s ease,background .35s ease}
+header.scrolled nav{
+  background:rgba(255,253,248,.96);
+  box-shadow:0 20px 44px rgba(58,48,28,.18);
+}
+
+/* ---------- skills ticker (slow, pausable, decorative) ---------- */
+.ticker{
+  overflow:hidden;border-bottom:1px solid var(--line);
+  padding:18px 0;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.ticker-track{display:inline-flex;will-change:transform}
+.ticker-track span{
+  font-size:.92rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);
+  padding-right:.5em;
+}
+html.anim .ticker-track{animation:ticker-move 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ticker-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- mobile menu ---------- */
+.menu-btn{display:none}
+.mobile-menu{display:none}
+@media(max-width:860px){
+  html.js .menu-btn{
+    display:flex;flex-direction:column;justify-content:center;gap:6px;
+    width:44px;height:44px;padding:0 12px;flex:none;
+    background:var(--white);border:1px solid var(--line);border-radius:999px;cursor:pointer;
+  }
+  .menu-btn span{display:block;height:2px;border-radius:2px;background:var(--ink);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .mobile-menu{
+    display:block;max-width:1180px;margin:10px auto 0;
+    background:rgba(255,253,248,.97);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:10px;
+    opacity:0;transform:translateY(-10px) scale(.985);pointer-events:none;
+    transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);
+  }
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  .mobile-menu a{
+    display:block;padding:14px 18px;border-radius:16px;
+    font-weight:700;font-size:1.02rem;color:var(--ink-soft);
+  }
+  .mobile-menu a:hover,.mobile-menu a:focus-visible{background:var(--green-tint);color:var(--green);text-decoration:none}
+  .mobile-menu a + a{box-shadow:inset 0 1px 0 var(--line)}
+}
+
+/* ---------- reduced motion: everything still, everything visible ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .loader{display:none !important}
+  .ticker-track{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -495,8 +667,21 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
       <a href="#certifications">Certifications</a>
       <a href="#skills">Skills</a>
       <a class="nav-cta" href="#contact">Contact</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
   </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#work">Work</a>
+    <a href="#design">Design</a>
+    <a href="#services">Services</a>
+    <a href="#references">References</a>
+    <a href="#about">About</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
 </header>
 
 <main id="top">
@@ -512,7 +697,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
 
     <div class="hero-inner">
       <p class="hero-pill"><i></i>Available for freelance projects · Aloran, Philippines</p>
-      <h1>I build practical systems, websites, and designs<span class="dot">.</span></h1>
+      <h1><span class="h-line">I build practical</span> <span class="h-line">systems, websites,</span> <span class="h-line">and designs<span class="dot">.</span></span></h1>
       <p class="lead">I am <strong>Khen Quimno</strong>, an Information Systems student and software developer. I helped build an HR system for a water district, created a business website for a Singapore events company, and design apparel and materials for community organizations.</p>
       <div class="btns">
         <a class="btn primary" href="#work">See my work</a>
@@ -527,9 +712,16 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   <!-- proof strip -->
   <div class="wrap">
     <div class="proof">
-      <div><b>20</b><span>verified certifications earned in 2026</span></div>
-      <div><b>3</b><span>kinds of work: systems, websites, design</span></div>
+      <div><b data-count="20">20</b><span>verified certifications earned in 2026</span></div>
+      <div><b data-count="3">3</b><span>kinds of work: systems, websites, design</span></div>
       <div><b>4th year</b><span>BS Information Systems student</span></div>
+    </div>
+  </div>
+
+  <!-- skills ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Flutter&ensp;·&ensp;Supabase&ensp;·&ensp;WordPress&ensp;·&ensp;Elementor&ensp;·&ensp;Shopify&ensp;·&ensp;Office systems&ensp;·&ensp;Business websites&ensp;·&ensp;Apparel design&ensp;·&ensp;</span><span>Flutter&ensp;·&ensp;Supabase&ensp;·&ensp;WordPress&ensp;·&ensp;Elementor&ensp;·&ensp;Shopify&ensp;·&ensp;Office systems&ensp;·&ensp;Business websites&ensp;·&ensp;Apparel design&ensp;·&ensp;</span>
     </div>
   </div>
 
@@ -1003,6 +1195,111 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   });
   document.getElementById('contactClose').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var motionOK=root.classList.contains('anim');
+
+  /* ---- mobile menu (works with or without motion) ---- */
+  var btn=document.getElementById('menuBtn');
+  var menu=document.getElementById('mobileMenu');
+  if(btn&&menu){
+    var setMenu=function(open){
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+      if(open){
+        menu.hidden=false;
+        requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('open');});});
+      }else{
+        menu.classList.remove('open');
+        setTimeout(function(){ if(!menu.classList.contains('open')) menu.hidden=true; },motionOK?340:0);
+      }
+    };
+    btn.addEventListener('click',function(){ setMenu(btn.getAttribute('aria-expanded')!=='true'); });
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){ setMenu(false); btn.focus(); }
+    });
+    window.addEventListener('resize',function(){
+      if(window.innerWidth>860&&btn.getAttribute('aria-expanded')==='true') setMenu(false);
+    });
+  }
+
+  /* ---- nav depth on scroll ---- */
+  var header=document.querySelector('header');
+  var onScroll=function(){ header.classList.toggle('scrolled',window.scrollY>24); };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  if(!motionOK) return; /* reduced motion: content already fully visible */
+
+  /* ---- hero entrance, timed to the loader crossfade ---- */
+  var startHero=function(){ root.classList.add('hero-in'); countUp(); };
+  if(root.classList.contains('loader-on')){
+    setTimeout(startHero,1350);
+  }else{
+    requestAnimationFrame(function(){requestAnimationFrame(startHero);});
+  }
+
+  /* ---- proof numbers count up once ---- */
+  var counted=false;
+  function countUp(){
+    if(counted) return; counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target=parseInt(el.getAttribute('data-count'),10);
+      var t0=null,dur=950;
+      var step=function(ts){
+        if(!t0)t0=ts;
+        var k=Math.min((ts-t0)/dur,1);
+        var eased=1-Math.pow(1-k,3);
+        el.textContent=Math.round(target*eased);
+        if(k<1) requestAnimationFrame(step); else el.textContent=target;
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---- scroll reveals ---- */
+  var groups=[
+    '.sec-head','.project','.gallery-sub','.specimen','.service','.ref-card',
+    '.about-photo','.about-copy','.column','.step','.proof > div',
+    '#contact .eyebrow','#contact h2','#contact .sec-intro','#contact .email','#contact .btns',
+    '.footer-word','.footer-grid > *','.footer-bottom'
+  ];
+  var soft=['#certifications .column li','#skills .column li'];
+  var seen=new Set();
+  var arm=function(el,soften){
+    if(seen.has(el)) return; seen.add(el);
+    el.classList.add('reveal'); if(soften) el.classList.add('reveal-soft');
+    /* stagger among siblings of the same kind */
+    var sibs=Array.prototype.filter.call(el.parentNode.children,function(c){
+      return c.classList&&c.classList.contains('reveal');
+    });
+    var idx=sibs.indexOf(el);
+    if(idx>0) el.style.setProperty('--d',Math.min(idx*0.09,0.45)+'s');
+  };
+  groups.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ arm(el,false); }); });
+  soft.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ arm(el,true); }); });
+  /* process cards keep their tilt */
+  document.querySelectorAll('.step').forEach(function(el,i){
+    if(window.innerWidth>520){
+      el.style.setProperty('--tilt',(i%2?1:-1)+'deg');
+      el.style.setProperty('--lift',(i%2&&window.innerWidth>1023)?'10px':'0px');
+    }
+  });
+
+  if(!('IntersectionObserver' in window)){
+    seen.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:0.05,rootMargin:'0px'});
+  seen.forEach(function(el){ io.observe(el); });
 })();
 </script>
 <script>
