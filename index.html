@@ -376,6 +376,32 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   color:#a49d8d;font-size:.9rem;
 }
 
+
+/* ---------- contact options dialog ---------- */
+.contact-dialog{border:none;padding:0;background:transparent;max-width:min(440px,92vw);width:100%}
+.contact-dialog::backdrop{background:rgba(23,20,16,.55);backdrop-filter:blur(3px)}
+.contact-card{background:var(--paper);border-radius:24px;padding:30px 28px 24px;box-shadow:var(--shadow);color:var(--ink)}
+.contact-card h3{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.contact-card .sub{color:var(--gray);margin:8px 0 20px;font-size:.95rem}
+.contact-options{display:grid;gap:10px}
+.contact-options a{
+  display:flex;align-items:center;gap:14px;background:var(--white);
+  border:1px solid var(--line);border-radius:16px;padding:15px 18px;
+  color:var(--ink);font-weight:700;transition:border-color .15s ease,transform .15s ease;
+}
+.contact-options a:hover{border-color:var(--green-bright);text-decoration:none;transform:translateY(-1px)}
+.contact-options .ic{
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--green-tint);color:var(--green);font-weight:800;font-size:.95rem;
+}
+.contact-options small{display:block;color:var(--gray);font-weight:600;font-size:.82rem}
+.contact-options .arrow{margin-left:auto;color:var(--green-bright);font-weight:800}
+.contact-close{
+  display:block;margin:18px auto 0;background:none;border:none;cursor:pointer;
+  font:inherit;font-weight:700;color:var(--gray);padding:6px 14px;
+}
+.contact-close:hover{color:var(--ink)}
+
 /* ---------- responsive ---------- */
 @media(max-width:1180px){
   .thumb-e,.thumb-f{display:none}
@@ -586,7 +612,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
             <li>A dashboard your staff can actually use daily</li>
           </ul>
           <p class="proof-line"><strong>Proof:</strong> one of the developers of the <a href="#work">OCWD HR System</a>, covering 84 employees — Flutter &amp; Supabase.</p>
-          <a class="cta" href="mailto:khenquims@gmail.com?subject=System%20project%20inquiry">Message me about a system</a>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=System%20project%20inquiry" data-contact="a system project">Message me about a system</a>
         </div>
       </article>
 
@@ -604,7 +630,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
             <li>A site you can update without a developer</li>
           </ul>
           <p class="proof-line"><strong>Proof:</strong> created the <a href="#work">LYMT website</a> for a Singapore events company — WordPress &amp; Elementor.</p>
-          <a class="cta" href="mailto:khenquims@gmail.com?subject=Website%20project%20inquiry">Message me about a website</a>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=Website%20project%20inquiry" data-contact="a website project">Message me about a website</a>
         </div>
       </article>
 
@@ -622,7 +648,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
             <li>Print-ready files in your colors and message</li>
           </ul>
           <p class="proof-line"><strong>Proof:</strong> <a href="#design">CCIMI polos, the CRGM anniversary shirt, and the Isaac Asher poster</a> above.</p>
-          <a class="cta" href="mailto:khenquims@gmail.com?subject=Design%20project%20inquiry">Message me about a design</a>
+          <a class="cta" href="mailto:khenquims@gmail.com?subject=Design%20project%20inquiry" data-contact="a design project">Message me about a design</a>
         </div>
       </article>
 
@@ -761,15 +787,29 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <p class="eyebrow center">Contact</p>
     <h2>Let’s build<br>something useful<span class="dot">.</span></h2>
     <p class="sec-intro">Need a system for your office, a website for your business, or a design for your organization? Message me and tell me what you are trying to solve.</p>
-    <a class="email" href="mailto:khenquims@gmail.com">khenquims@gmail.com</a>
+    <a class="email" href="mailto:khenquims@gmail.com" data-contact="a project">khenquims@gmail.com</a>
     <div class="btns">
-      <a class="btn primary" href="mailto:khenquims@gmail.com?subject=Project%20inquiry">Start a project</a>
+      <a class="btn primary" href="mailto:khenquims@gmail.com?subject=Project%20inquiry" data-contact="a project">Start a project</a>
       <a class="btn secondary" href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn secondary" href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
 
 </main>
+
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactTitle">
+  <div class="contact-card">
+    <h3 id="contactTitle">Message me<span class="dot">.</span></h3>
+    <p class="sub" id="contactSub">Choose where you want to reach me.</p>
+    <div class="contact-options">
+      <a id="optMessenger" href="https://m.me/100016157983493" target="_blank" rel="noopener"><span class="ic">f</span><span>Facebook<small>Messenger · Ken Quimno</small></span><span class="arrow">↗</span></a>
+      <a id="optInstagram" href="https://ig.me/m/_.kheeeee" target="_blank" rel="noopener"><span class="ic">◎</span><span>Instagram<small>@_.kheeeee</small></span><span class="arrow">↗</span></a>
+      <a id="optGmail" href="mailto:khenquims@gmail.com"><span class="ic">M</span><span>Gmail<small>khenquims@gmail.com</small></span><span class="arrow">↗</span></a>
+      <a id="optWhatsApp" href="https://wa.me/639269550320" target="_blank" rel="noopener"><span class="ic">✆</span><span>WhatsApp<small>+63 926 955 0320</small></span><span class="arrow">↗</span></a>
+    </div>
+    <button class="contact-close" id="contactClose" type="button">Close</button>
+  </div>
+</dialog>
 
 <footer>
   <div class="footer-inner">
@@ -790,6 +830,9 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
         <h3>Connect</h3>
         <ul>
           <li><a href="mailto:khenquims@gmail.com">Email</a></li>
+          <li><a href="https://m.me/100016157983493" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/_.kheeeee" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/639269550320" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://www.linkedin.com/in/quimno-khen-s-34b0b0457" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/khenquims-afk" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
@@ -829,6 +872,28 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
       if(window.__kqLoaderFallback) clearTimeout(window.__kqLoaderFallback);
     },720);
   },1400);
+})();
+</script>
+
+<script>
+(function(){
+  var dlg=document.getElementById('contactDialog');
+  if(!dlg || typeof dlg.showModal!=='function') return; /* fallback: plain mailto links */
+  var sub=document.getElementById('contactSub');
+  document.querySelectorAll('[data-contact]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var topic=a.getAttribute('data-contact');
+      var msg='Hi Ken! I saw your portfolio and I want to ask about '+topic+'.';
+      var subject=topic.charAt(0).toUpperCase()+topic.slice(1)+' inquiry';
+      sub.textContent='About '+topic+' — choose where you want to reach me.';
+      document.getElementById('optGmail').href='mailto:khenquims@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);
+      document.getElementById('optWhatsApp').href='https://wa.me/639269550320?text='+encodeURIComponent(msg);
+      dlg.showModal();
+    });
+  });
+  document.getElementById('contactClose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>
 <script>
