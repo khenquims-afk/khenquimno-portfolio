@@ -28,7 +28,7 @@
       document.documentElement.classList.remove('loader-on','loader-lock');
       var l=document.getElementById('loader');
       if(l) l.remove();
-    },1800);
+    },3400);
   }catch(e){/* storage/matchMedia unavailable: just show the page */}
 })();
 </script>
@@ -72,7 +72,7 @@ html.loader-on .loader{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   position:fixed;inset:0;z-index:200;padding-bottom:12vh;
   background:var(--paper);
-  transition:opacity .4s ease;
+  transition:opacity .7s ease;
   will-change:opacity;
 }
 html.loader-on .loader.is-leaving{opacity:0;pointer-events:none}
@@ -87,9 +87,9 @@ html.loader-on .loader.is-leaving{opacity:0;pointer-events:none}
 }
 @keyframes loader-fade{from{opacity:0}to{opacity:1}}
 /* hero crossfades in underneath as the loader fades out */
-html.loader-on header{animation:loader-fade .55s ease .45s both}
-html.loader-on .hero-inner{animation:hero-settle .6s cubic-bezier(.22,1,.36,1) .45s both}
-html.loader-on .thumb{animation:loader-fade .65s ease .55s both}
+html.loader-on header{animation:loader-fade .7s ease 1.35s both}
+html.loader-on .hero-inner{animation:hero-settle .8s cubic-bezier(.22,1,.36,1) 1.35s both}
+html.loader-on .thumb{animation:loader-fade .8s ease 1.5s both}
 @keyframes hero-settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 /* ---------- floating pill nav ---------- */
@@ -182,7 +182,7 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
 .proof{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(3,1fr);
 }
 .proof div{padding:38px 30px}
 .proof div + div{border-left:1px solid var(--line)}
@@ -232,7 +232,8 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
   background:var(--paper);border:1px solid var(--line);border-radius:999px;
   padding:6px 18px;font-size:.88rem;font-weight:700;color:var(--gray);
 }
-.browser-body{background:var(--green-tint);padding:74px 32px;text-align:center}
+.browser-body{background:var(--green-tint)}
+.browser-body img{display:block;width:100%}
 .browser-body .site{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
 .browser-body p{margin-top:16px;color:var(--ink-soft);font-weight:600}
 
@@ -407,7 +408,6 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   <!-- proof strip -->
   <div class="wrap">
     <div class="proof">
-      <div><b>84</b><span>employees covered by the OCWD HR dashboard</span></div>
       <div><b>20</b><span>verified certifications earned in 2026</span></div>
       <div><b>3</b><span>kinds of work: systems, websites, design</span></div>
       <div><b>4th year</b><span>BS Information Systems student</span></div>
@@ -438,14 +438,13 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     </article>
 
     <article class="project">
-      <div class="browser-panel" role="img" aria-label="LYMT website address panel: lymt.com.sg, a live business website for Singapore events and tent rentals">
+      <div class="browser-panel">
         <div class="browser-bar" aria-hidden="true">
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="browser-url">lymt.com.sg</span>
         </div>
-        <div class="browser-body" aria-hidden="true">
-          <p class="site">lymt.com.sg<span class="dot">.</span></p>
-          <p>Live business website<br>Singapore events &amp; tent rentals</p>
+        <div class="browser-body">
+          <img src="assets/lymt-website.webp" alt="LYMT website project references page showing tentage projects for corporate, fashion, and concert events">
         </div>
       </div>
       <div class="project-body">
@@ -688,15 +687,15 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     loader.remove(); /* skipped (reduced motion / anchor / repeat view) */
     return;
   }
-  /* Static hold, then fade out at ~0.48s; gone from the DOM by ~0.9s. */
+  /* Static hold, then fade out at ~1.4s; gone from the DOM by ~2.1s. */
   setTimeout(function(){
     loader.classList.add('is-leaving');
     document.documentElement.classList.remove('loader-lock');
     setTimeout(function(){
       loader.remove();
       if(window.__kqLoaderFallback) clearTimeout(window.__kqLoaderFallback);
-    },420);
-  },480);
+    },720);
+  },1400);
 })();
 </script>
 </body>
