@@ -347,6 +347,21 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
 .step h3{font-size:1.08rem;letter-spacing:-.02em;margin:14px 0 8px}
 .step p{color:var(--gray);font-size:.93rem}
 
+
+/* ---------- references ---------- */
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ref-card{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:34px 30px;display:flex;flex-direction:column}
+.ref-card .num{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green-bright);margin-bottom:18px}
+.ref-card h3{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:8px}
+.ref-card .role{color:var(--ink-soft);font-weight:700;font-size:.99rem}
+.ref-card .how{color:var(--gray);font-size:.97rem;margin-top:12px}
+.ref-card .quote{margin-top:22px;padding:20px 22px;background:var(--paper);border:1px dashed var(--line);border-radius:16px;color:var(--gray);font-style:italic;font-size:.96rem}
+.ref-card .contact-note{margin-top:auto;padding-top:22px;color:var(--gray);font-size:.9rem;font-weight:600}
+.ref-card .contact-note::before{content:"—";color:var(--green-bright);font-weight:800;margin-right:8px}
+.gentle-body{padding:64px 40px;text-align:center}
+.gentle-body .site span{color:var(--green-bright)}
+@media(max-width:900px){.ref-grid{grid-template-columns:1fr}}
+
 /* ---------- contact & footer ---------- */
 .contact{text-align:center;padding-bottom:130px}
 .contact h2{font-size:clamp(2.6rem,6vw,4.4rem)}
@@ -509,7 +524,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
   <section id="work" class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Selected work</p>
-      <h2>Real projects, built<br>for real users<span class="count">(02)</span></h2>
+      <h2>Real projects, built<br>for real users<span class="count">(03)</span></h2>
       <p class="sec-intro">Each project below is work I actually contributed to, with my role stated plainly.</p>
     </div>
 
@@ -545,6 +560,27 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
         <p class="thinking"><strong>The thinking:</strong> event clients buy confidence. The pages lead with proven experience across real events, then make the services easy to scan and inquire about.</p>
         <p class="features"><span>Elementor</span><span>Business website</span><span>Project references</span></p>
         <a class="arrow-link" href="https://lymt.com.sg/" target="_blank" rel="noopener">Visit lymt.com.sg ↗</a>
+      </div>
+    </article>
+    <article class="project">
+      <div class="browser-panel">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">gentlehomes.sg</span>
+        </div>
+        <div class="browser-body gentle-body">
+          <p class="site">Gentle Homes<span>.</span></p>
+          <p>Shopify store · Singapore</p>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="tag">Shopify · E-commerce · Singapore</p>
+        <h3>Gentle Homes — Shopify Store</h3>
+        <p>I created the Gentle Homes online store on Shopify for a Singapore business, setting up the storefront so products and pages are ready for customers.</p>
+        <p class="thinking"><strong>The thinking:</strong> a store has to feel trustworthy from the first screen — clear pages, easy browsing, and a checkout path that never makes the customer guess.</p>
+        <p class="features"><span>Shopify</span><span>Online store</span><span>Singapore</span></p>
+        <p class="note">Store currently password-protected while it is being prepared — no public preview yet.</p>
+        <a class="arrow-link" href="https://gentlehomes.sg/" target="_blank" rel="noopener">Visit gentlehomes.sg ↗</a>
       </div>
     </article>
   </section>
@@ -629,7 +665,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
             <li>Clear contact and inquiry paths</li>
             <li>A site you can update without a developer</li>
           </ul>
-          <p class="proof-line"><strong>Proof:</strong> created the <a href="#work">LYMT website</a> for a Singapore events company — WordPress &amp; Elementor.</p>
+          <p class="proof-line"><strong>Proof:</strong> created the <a href="#work">LYMT website</a> (WordPress &amp; Elementor) and the <a href="#work">Gentle Homes Shopify store</a>, both for Singapore businesses.</p>
           <a class="cta" href="mailto:khenquims@gmail.com?subject=Website%20project%20inquiry" data-contact="a website project">Message me about a website</a>
         </div>
       </article>
@@ -652,6 +688,38 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <!-- references -->
+  <section id="references" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">References</p>
+      <h2>Someone who can vouch<br>for the work<span class="dot">.</span></h2>
+      <p class="sec-intro">People who have seen my work up close — a client, a mentor, and the person who brought me into website projects.</p>
+    </div>
+    <div class="ref-grid">
+      <article class="ref-card">
+        <p class="num">Reference 01</p>
+        <h3>Clent Corpuz</h3>
+        <p class="role">Website projects</p>
+        <p class="how">Recruited me for website projects such as LYMT.</p>
+        <p class="contact-note">Contact details available on request.</p>
+      </article>
+      <article class="ref-card">
+        <p class="num">Reference 02</p>
+        <h3>Waquin Garcia</h3>
+        <p class="role">Fellow developer, OCWD HR System</p>
+        <p class="how">Guided and mentored me during my OJT internship at OCWD, June to September 2026. <a href="https://waquingarcia.com/" target="_blank" rel="noopener">waquingarcia.com ↗</a></p>
+        <p class="contact-note">Contact details available on request.</p>
+      </article>
+      <article class="ref-card">
+        <p class="num">Reference 03</p>
+        <h3>Apple Bless Flores</h3>
+        <p class="role">Client, t-shirt designs</p>
+        <p class="how">Client for my t-shirt design work.</p>
+        <p class="contact-note">Contact details available on request.</p>
+      </article>
     </div>
   </section>
 
@@ -822,6 +890,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
           <li><a href="#work">Work</a></li>
           <li><a href="#design">Design</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#references">References</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#certifications">Certifications</a></li>
         </ul>
@@ -842,6 +911,7 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
         <ul>
           <li><a href="Khen-Quimno-Resume.pdf" download>Download resume</a></li>
           <li><a href="https://lymt.com.sg/" target="_blank" rel="noopener">LYMT website ↗</a></li>
+          <li><a href="https://gentlehomes.sg/" target="_blank" rel="noopener">Gentle Homes ↗</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
