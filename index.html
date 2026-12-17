@@ -338,6 +338,13 @@ h1{font-size:clamp(2.7rem,6.4vw,4.7rem);margin:30px 0 24px}
 .column ul{list-style:none}
 .column li{color:var(--gray);padding:11px 2px;border-top:1px solid var(--line);font-size:.98rem}
 .column li:last-child{border-bottom:1px solid var(--line)}
+/* certificate verification links */
+#certifications .column li{padding:0}
+.cert-link{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 2px;color:var(--gray);text-decoration:none}
+.cert-link .verify{flex:none;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--green-bright);white-space:nowrap}
+.cert-link:hover{color:var(--green)}
+.cert-link:hover .cert-name{text-decoration:underline;text-underline-offset:3px}
+.cert-link:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px;border-radius:4px}
 .skills .column li{color:var(--ink-soft);font-weight:600}
 .skills .column li::before{content:"—";color:var(--green-bright);font-weight:800;margin-right:10px}
 
@@ -778,42 +785,45 @@ footer{background:#171410;color:#f5f3ec;margin-top:40px}
     <div class="sec-head">
       <p class="eyebrow">Certifications</p>
       <h2>20 certifications,<br>verified<span class="dot">.</span></h2>
-      <p class="sec-intro">Completed through Cisco Networking Academy and computer systems servicing courses in 2026. Grouped by track so the list stays honest and readable.</p>
+      <p class="sec-intro">Completed through Cisco Networking Academy and computer systems servicing courses in 2026. Grouped by track so the list stays honest and readable. Click any certificate to view the original PDF and verify it.</p>
     </div>
     <div class="columns">
       <div class="column">
         <h3>Programming &amp; Web</h3>
         <p class="when">Cisco Networking Academy · Nov 2026</p>
         <ul>
-          <li>Python Essentials 1 &amp; 2</li>
-          <li>JavaScript Essentials 1 &amp; 2</li>
-          <li>HTML Essentials</li>
-          <li>CSS Essentials</li>
-          <li>C++ Essentials 1 &amp; 2</li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1KCviJrEAnxgZMS3fvcG5nJtMyMVQG4P_/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Python Essentials 1</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1Yy0VZM8Kju-F6OWCB3cftUo0O7-oFvHO/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Python Essentials 2</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1-l_6ztjTKu3f5iJBWFT4NZDTci7oYC-I/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">JavaScript Essentials 1</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1QwM6Q3RN1kGg4xzx4V_1TqvTLCwXOpdv/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">JavaScript Essentials 2</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/17YIStYv4GU_7uB6usXk3Utf5o5zZf8Si/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">HTML Essentials</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1FQ5K2_YEpE_tPup_B7C_MS_71nCmg36E/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">CSS Essentials</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1c5MUTjdSGvpoVYRuPksNjpCHKttA49Ny/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">C++ Essentials 1</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1oAM1LwnpWig6KBrKo-nWX1M7w5N-6V1m/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">C++ Essentials 2</span><span class="verify">Verify &#8599;</span></a></li>
         </ul>
       </div>
       <div class="column">
         <h3>Networking, Security &amp; AI</h3>
         <p class="when">Cisco Networking Academy · Oct–Nov 2026</p>
         <ul>
-          <li>Networking Basics</li>
-          <li>Network Addressing and Basic Troubleshooting</li>
-          <li>Network Support and Security</li>
-          <li>Introduction to Cybersecurity</li>
-          <li>Introduction to Modern AI</li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1LpbOX584gEEdNfsPEUlKCRKauh-UE7rZ/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Networking Basics</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/13vWW-UJDbSeiBfNrpYH7Kil3W0Vp5Vxr/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Network Addressing and Basic Troubleshooting</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/11E2q5GMGTswNCa5hvfih0jA1fI5SOLZI/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Network Support and Security</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1RhWKEx8HnLGmJCu9skGnuaY6RuOJQBpB/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Introduction to Cybersecurity</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1a4xtz8JDXUPtJ5kt4NAnuyOXIy6v1i30/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Introduction to Modern AI</span><span class="verify">Verify &#8599;</span></a></li>
         </ul>
       </div>
       <div class="column">
         <h3>Computer Systems &amp; Support</h3>
         <p class="when">Sep–Nov 2026</p>
         <ul>
-          <li>Computer Hardware Basics</li>
-          <li>IT Customer Support Basics</li>
-          <li>Introduction to Computer Systems Servicing</li>
-          <li>Installing and Configuring Computer Systems</li>
-          <li>Setting Up Computer Networks</li>
-          <li>Setting Up Computer Servers</li>
-          <li>Maintaining Computer Systems and Networks</li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1xOiDTwylOHN3-OSldSOIOZnqoiJOgbH9/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Computer Hardware Basics</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/14WsIkM0Rp914xm_bKhS3g_eQF8Wu9oc5/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">IT Customer Support Basics</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1lrHj-6B5ZDG6bRe2BB1SeQnHLmSQoK-g/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Introduction to Computer Systems Servicing</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1-JzLSWGDcNEQR4vBN5Fk3nQZqSSBwGUn/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Installing and Configuring Computer Systems</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1HwLUh4-Re6vZwDLds9SmJCtsb7H51nx3/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Setting Up Computer Networks</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1FMV0Q_fAfOJpm5NsPJgaZ1uV5UhM4Ib4/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Setting Up Computer Servers</span><span class="verify">Verify &#8599;</span></a></li>
+          <li><a class="cert-link" href="https://drive.google.com/file/d/1w3AF7pSqmkvKA0rTsD93mpMXx3UWqVW-/view?usp=drivesdk" target="_blank" rel="noopener"><span class="cert-name">Maintaining Computer Systems and Networks</span><span class="verify">Verify &#8599;</span></a></li>
         </ul>
       </div>
     </div>
